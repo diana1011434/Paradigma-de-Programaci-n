@@ -33,6 +33,21 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 90 min | Parcial individual escrito y en computador |
 | 15 min | Cierre: qué venía en el parcial y cómo se califica |
 
+## ¿Dónde se usa esto?
+
+- **Aplicaciones de escritorio:** Sistemas de punto de venta, inventarios y software de laboratorios usan interfaces gráficas de escritorio como JavaFX.
+- **De consola a ventanas:** El usuario final no usa la consola: necesita botones, campos y tablas.
+
+## Material de clase
+
+- [Hoy creamos ventanas: JavaFX en Eclipse](../../material/semana-12/javafx-en-eclipse.pdf) (PDF, 4.0 MB)
+- [Guía de instalación de JavaFX en Eclipse](../../material/semana-12/instalacion-javafx-eclipse.pdf) (PDF, 3.9 MB)
+- [Video: clase de JavaFX](../../material/semana-12/clase-javafx.mp4) (video, 7.8 MB)
+- [Video: crear un proyecto JavaFX en Eclipse](../../material/semana-12/crear-proyecto-javafx.mp4) (video, 1.4 MB)
+- [Descargar JavaFX SDK (Gluon)](https://gluonhq.com/products/javafx/) (enlace oficial)
+- [Descargar Eclipse IDE for Java Developers](https://www.eclipse.org/downloads/packages/) (enlace oficial)
+- [Descargar Scene Builder](https://gluonhq.com/products/scene-builder/) (enlace oficial)
+
 ## Explicación
 
 ### Estructura
@@ -50,6 +65,27 @@ El contenido es un árbol de **nodos**: un panel raíz (`VBox`, `BorderPane`…)
 ### Configurar el proyecto
 
 JavaFX no viene dentro del JDK desde la versión 11: se agrega con Maven/Gradle o con el SDK de OpenJFX y los argumentos `--module-path` y `--add-modules javafx.controls`.
+
+## Diagrama: Estructura de una aplicación JavaFX
+
+El grafo de escena (scene graph) es un árbol de nodos.
+
+```mermaid
+flowchart TD
+  A["Application (tu clase)"] --> S["Stage: la ventana"]
+  S --> SC["Scene: el contenido"]
+  SC --> R["Nodo raíz: VBox, BorderPane..."]
+  R --> L["Label"]
+  R --> T["TextField"]
+  R --> B["Button"]
+```
+
+## Diagrama: Ciclo de vida
+
+```mermaid
+flowchart LR
+  L["launch(args)"] --> I["init()"] --> S["start(Stage)"] --> U["la ventana espera eventos"] --> X["stop()"]
+```
 
 ## Código de ejemplo
 
@@ -81,6 +117,119 @@ public class Saludo extends Application {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Primera ventana con un botón
+
+Una ventana que saluda al usuario.
+
+```java
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class Saludo extends Application {
+    @Override
+    public void start(Stage stage) {
+        TextField nombre = new TextField();
+        nombre.setPromptText("Tu nombre");
+        Label mensaje = new Label();
+        Button boton = new Button("Saludar");
+        boton.setOnAction(e -> mensaje.setText("¡Hola, " + nombre.getText() + "!"));
+        VBox raiz = new VBox(10, nombre, boton, mensaje);
+        raiz.setStyle("-fx-padding: 20");
+        stage.setScene(new Scene(raiz, 320, 180));
+        stage.setTitle("Mi primera app JavaFX");
+        stage.show();
+    }
+    public static void main(String[] args) { launch(args); }
+}
+```
+
+Salida / resultado:
+
+```text
+Ventana con un campo, un botón y un texto que cambia al hacer clic.
+```
+
+**Por qué funciona:** start recibe la ventana (Stage); le ponemos una escena con un VBox que apila los nodos.
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Relaciona: Stage, Scene, Node.
+
+<details><summary>Ver solución</summary>
+
+Stage es la ventana; Scene, el contenido; Node, cada elemento (botón, etiqueta, panel).
+
+</details>
+
+2. ¿Qué método debes sobrescribir al heredar de Application?
+
+<details><summary>Ver solución</summary>
+
+start(Stage stage).
+
+</details>
+
+3. Cambia el título y el tamaño de la ventana del ejemplo.
+
+<details><summary>Ver solución</summary>
+
+`stage.setTitle("…"); new Scene(raiz, 500, 300)`
+
+</details>
+
+### Intermedio
+
+4. Ventana con dos TextField (números) y un botón Sumar que muestre el resultado en un Label.
+
+<details><summary>Ver solución</summary>
+
+En el setOnAction convierte con Double.parseDouble y muestra la suma.
+
+</details>
+
+5. Maneja el error si el usuario escribe letras en la calculadora anterior.
+
+<details><summary>Ver solución</summary>
+
+try/catch NumberFormatException y muestra “Escribe números válidos” en el Label.
+
+</details>
+
+6. Agrega un botón Limpiar que borre los campos.
+
+<details><summary>Ver solución</summary>
+
+`campo.clear();`
+
+</details>
+
+### Avanzado
+
+7. Conversor de monedas: ComboBox con USD, EUR y COP, campo de valor y botón Convertir.
+
+<details><summary>Ver solución</summary>
+
+`ComboBox<String> cb = new ComboBox<>(FXCollections.observableArrayList("USD","EUR"));`
+
+</details>
+
+8. Formulario de registro con validación: nombre obligatorio, correo con @ y edad numérica; muestra los errores en rojo.
+
+<details><summary>Ver solución</summary>
+
+`label.setStyle("-fx-text-fill: red");`
+
+</details>
+
 ## Taller en clase
 
 1. Ejecuta el programa `Saludo` en tu IDE con JavaFX configurado.
@@ -104,3 +253,5 @@ Liang (2014), secciones 14.1, 14.3 y 14.4.
 
 - [OpenJFX: primeros pasos](https://openjfx.io/openjfx-docs/)
 - [Buscar en YouTube: javafx tutorial español primera ventana](https://www.youtube.com/results?search_query=javafx+tutorial+español+primera+ventana)
+- [Buscar en YouTube: javafx desde cero primera ventana](https://www.youtube.com/results?search_query=javafx+desde+cero+primera+ventana)
+- [Buscar en YouTube: instalar javafx eclipse](https://www.youtube.com/results?search_query=instalar+javafx+eclipse)

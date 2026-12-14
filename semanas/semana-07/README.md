@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Taller: nómina polimórfica |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Pagos en línea:** Una tienda recibe un Pago que puede ser tarjeta, PSE o Nequi; el código llama a pago.procesar() sin preguntar cuál es.
+- **Videojuegos:** Un arreglo de Enemigo con zombis, robots y dragones: el ciclo llama a atacar() y cada uno ataca a su manera.
+
+## Material de clase
+
+- [Guía de estudio: 5 casos de uso de POO](../../material/semana-07/guia-5-casos-poo.pdf) (PDF, 0.9 MB)
+- [Actividad: 5 casos de uso con los 4 pilares](../../material/semana-07/actividad-pilares-poo.pdf) (PDF, 0.1 MB)
+
 ## Explicación
 
 ### Polimorfismo
@@ -49,6 +59,24 @@ Upcasting (hijo → padre) es automático y seguro. Downcasting (padre → hijo)
 ### instanceof
 
 `if (f instanceof Circulo c) { c.getRadio(); }` verifica el tipo y, desde Java 16, declara la variable ya convertida.
+
+## Diagrama: Una llamada, muchas formas
+
+La variable es de tipo Pago; el objeto real decide qué versión de procesar se ejecuta (enlace dinámico).
+
+```mermaid
+sequenceDiagram
+  participant T as Tienda
+  participant P as Pago
+  T->>P: procesar(80000)
+  alt es PagoTarjeta
+    P-->>T: cobra a la tarjeta con 2 % de comisión
+  else es PagoPSE
+    P-->>T: redirige al banco
+  else es PagoNequi
+    P-->>T: envía notificación al celular
+  end
+```
 
 ## Código de ejemplo
 
@@ -76,6 +104,123 @@ public class Nomina {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Polimorfismo con un arreglo de la superclase
+
+Una nómina con distintos tipos de empleado.
+
+```java
+Empleado[] nomina = {
+    new Empleado("Ana", 2_500_000),
+    new Vendedor("Camilo", 2_000_000, 10_000_000),
+    new Gerente("Sofía", 6_000_000, 1_500_000)
+};
+double total = 0;
+for (Empleado e : nomina) {
+    System.out.printf("%-8s %,12.0f%n", e.nombre, e.calcularSalario());
+    total += e.calcularSalario();
+}
+System.out.printf("Total    %,12.0f%n", total);
+```
+
+Salida / resultado:
+
+```text
+Ana         2.500.000
+Camilo      2.500.000
+Sofía       7.500.000
+Total      12.500.000
+```
+
+**Por qué funciona:** el mismo e.calcularSalario() ejecuta un código distinto según el objeto real.
+
+### Ejemplo 2: instanceof y casting
+
+A veces hay que saber el tipo real.
+
+```java
+for (Empleado e : nomina)
+    if (e instanceof Vendedor v)       // pattern matching (Java 16+)
+        System.out.println(v.nombre + " vendió " + v.getVentas());
+```
+
+**Por qué funciona:** si se abusa de instanceof, probablemente falta un método polimórfico.
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Define polimorfismo con tus palabras.
+
+<details><summary>Ver solución</summary>
+
+Que una misma llamada a método se comporte distinto según el objeto que la recibe.
+
+</details>
+
+2. ¿Es válido `Figura f = new Circulo("azul", 3);`? ¿Y `Circulo c = new Figura(…);`?
+
+<details><summary>Ver solución</summary>
+
+Lo primero sí (un círculo es una figura). Lo segundo no (Figura es abstracta y no toda figura es círculo).
+
+</details>
+
+3. ¿Qué método se ejecuta en `Figura f = new Circulo(…); f.area();`?
+
+<details><summary>Ver solución</summary>
+
+El de Circulo.
+
+</details>
+
+### Intermedio
+
+4. Arreglo de Figura con círculos, rectángulos y triángulos: muestra la de mayor área.
+
+<details><summary>Ver solución</summary>
+
+Recorre comparando area(); no necesitas saber el tipo de cada una.
+
+</details>
+
+5. Jerarquía Animal con hacerSonido(): Perro, Gato, Vaca. Recorre un arreglo y haz que todos suenen.
+
+<details><summary>Ver solución</summary>
+
+Cada subclase sobrescribe hacerSonido().
+
+</details>
+
+6. Explica la diferencia entre polimorfismo en tiempo de compilación y en tiempo de ejecución.
+
+<details><summary>Ver solución</summary>
+
+Compilación: sobrecarga (el compilador escoge por los parámetros). Ejecución: sobrescritura (la JVM escoge por el objeto real).
+
+</details>
+
+### Avanzado
+
+7. Sistema de pagos: clase abstracta Pago con procesar(double) y hijas Tarjeta (2 % comisión), PSE (3.000 fijos) y Nequi (sin costo). Calcula el total cobrado de una lista de pagos.
+
+<details><summary>Ver solución</summary>
+
+Cada hija devuelve el valor con su costo; el total se suma polimórficamente.
+
+</details>
+
+8. Refactoriza este código eliminando el if por tipos: `if (f instanceof Circulo) … else if (f instanceof Rectangulo) …`
+
+<details><summary>Ver solución</summary>
+
+Mueve cada rama a un método sobrescrito en la subclase correspondiente.
+
+</details>
+
 ## Taller en clase
 
 1. Completa la nómina polimórfica con las tres subclases de `Empleado`.
@@ -98,3 +243,5 @@ Liang (2014), secciones 11.7 y 11.8.
 ## Videos y recursos
 
 - [Buscar en YouTube: polimorfismo java explicacion ejemplos](https://www.youtube.com/results?search_query=polimorfismo+java+explicacion+ejemplos)
+- [Buscar en YouTube: polimorfismo java explicacion](https://www.youtube.com/results?search_query=polimorfismo+java+explicacion)
+- [Buscar en YouTube: enlace dinamico java](https://www.youtube.com/results?search_query=enlace+dinamico+java)

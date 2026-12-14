@@ -32,6 +32,18 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Taller |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Contratos entre equipos:** Un equipo define la interfaz `PasarelaPago` y otro la implementa con Wompi o PayU. Mientras se cumpla el contrato, todo encaja.
+- **Ordenar cualquier cosa:** `Comparable` y `Comparator` son interfaces: implementándolas, Java sabe ordenar tus objetos.
+- **Capacidades:** Un dron puede Volar y Grabar; un pato puede Volar y Nadar. Las interfaces modelan capacidades que cruzan jerarquías.
+
+## Material de clase
+
+- [Arquitectura y resiliencia: interfaces y excepciones](../../material/semana-08/interfaces-y-excepciones.pdf) (PDF, 2.9 MB)
+- [Interfaces en Java: teoría y 10 ejercicios explicados](../../material/semana-08/interfaces-en-java.pdf) (PDF, 0.4 MB)
+- [Taller de interfaces](../../material/semana-08/taller-interfaces.pdf) (PDF, 1.0 MB)
+
 ## Explicación
 
 ### Interfaz
@@ -49,6 +61,29 @@ Desde Java 8 una interfaz puede traer métodos con implementación (`default`), 
 ### Comparable
 
 Implementar `Comparable<T>` y su método `compareTo` permite ordenar con `Collections.sort`. Retorna negativo, cero o positivo.
+
+## Diagrama: Interfaces como capacidades
+
+La flecha punteada significa “implementa”. Una clase puede implementar varias interfaces.
+
+```mermaid
+classDiagram
+  class Volador {
+    <<interface>>
+    +volar() void
+  }
+  class Nadador {
+    <<interface>>
+    +nadar() void
+  }
+  class Pato
+  class Dron
+  class Pez
+  Volador <|.. Pato
+  Nadador <|.. Pato
+  Volador <|.. Dron
+  Nadador <|.. Pez
+```
 
 ## Código de ejemplo
 
@@ -74,6 +109,130 @@ public class Factura implements Pagable, Comparable<Factura> {
 // List<Pagable> pagos = List.of(new Factura("Ana", 90000), new EmpleadoPlanta("Luis", 4e6));
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Interfaz y varias implementaciones
+
+Una interfaz de notificaciones con tres implementaciones intercambiables.
+
+```java
+public interface Notificador {
+    void enviar(String destino, String mensaje);
+    default String firma() { return "— Poli"; }      // método por defecto
+}
+public class Correo implements Notificador {
+    public void enviar(String d, String m) { System.out.println("Correo a " + d + ": " + m + " " + firma()); }
+}
+public class Sms implements Notificador {
+    public void enviar(String d, String m) { System.out.println("SMS a " + d + ": " + m); }
+}
+// Notificador n = usarSms ? new Sms() : new Correo();
+// n.enviar("3001234567", "Tu clase empieza a las 6 p. m.");
+```
+
+Salida / resultado:
+
+```text
+SMS a 3001234567: Tu clase empieza a las 6 p. m.
+```
+
+**Por qué funciona:** el código que usa Notificador no cambia aunque cambie la implementación.
+
+### Ejemplo 2: Comparable para ordenar
+
+Ordena estudiantes por promedio de mayor a menor.
+
+```java
+public class Estudiante implements Comparable<Estudiante> {
+    String nombre; double promedio;
+    Estudiante(String n, double p) { nombre = n; promedio = p; }
+    @Override public int compareTo(Estudiante o) { return Double.compare(o.promedio, promedio); }
+    @Override public String toString() { return nombre + " " + promedio; }
+}
+// List<Estudiante> l = new ArrayList<>(List.of(new Estudiante("Ana", 4.1), new Estudiante("Luis", 4.6)));
+// Collections.sort(l);  -> [Luis 4.6, Ana 4.1]
+```
+
+Salida / resultado:
+
+```text
+[Luis 4.6, Ana 4.1]
+```
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Diferencias entre clase abstracta e interfaz.
+
+<details><summary>Ver solución</summary>
+
+La abstracta puede tener atributos y constructores y se hereda solo una; la interfaz define un contrato (métodos abstractos, default y static) y se pueden implementar varias.
+
+</details>
+
+2. ¿Qué palabra se usa para implementar una interfaz?
+
+<details><summary>Ver solución</summary>
+
+implements.
+
+</details>
+
+3. ¿Puede una interfaz tener atributos?
+
+<details><summary>Ver solución</summary>
+
+Solo constantes (public static final).
+
+</details>
+
+### Intermedio
+
+4. Interfaz Calculable con area(); haz que Terreno y Habitacion la implementen y suma las áreas de un arreglo de Calculable.
+
+<details><summary>Ver solución</summary>
+
+El arreglo es de tipo Calculable; cada objeto calcula su área.
+
+</details>
+
+5. Ordena productos por precio con un Comparator en lambda.
+
+<details><summary>Ver solución</summary>
+
+`lista.sort(Comparator.comparingDouble(Producto::getPrecio));`
+
+</details>
+
+6. Crea las interfaces Volador y Nadador y la clase Pato que implemente ambas.
+
+<details><summary>Ver solución</summary>
+
+`class Pato implements Volador, Nadador { … }`
+
+</details>
+
+### Avanzado
+
+7. Diseña un sistema de reportes con la interfaz Exportable (exportar(): String) implementada por ExportarCSV, ExportarJSON y ExportarPDF (simulado).
+
+<details><summary>Ver solución</summary>
+
+El reporte recibe un Exportable por constructor (inyección de dependencias).
+
+</details>
+
+8. Explica el principio “programa contra interfaces, no contra implementaciones” con un ejemplo de List y ArrayList.
+
+<details><summary>Ver solución</summary>
+
+Declara `List<String> l = new ArrayList<>();`: si mañana necesitas LinkedList, solo cambias una línea.
+
+</details>
+
 ## Taller en clase
 
 1. Crea la interfaz `Pagable` e impleméntala en `Factura` y en `Empleado`. Suma todos los pagos en una sola lista.
@@ -96,4 +255,6 @@ Liang (2014), sección 13.5.
 ## Videos y recursos
 
 - [Buscar en YouTube: interfaces java implements default](https://www.youtube.com/results?search_query=interfaces+java+implements+default)
+- [Buscar en YouTube: comparable comparator java](https://www.youtube.com/results?search_query=comparable+comparator+java)
+- [Buscar en YouTube: interfaces en java explicacion](https://www.youtube.com/results?search_query=interfaces+en+java+explicacion)
 - [Buscar en YouTube: comparable comparator java](https://www.youtube.com/results?search_query=comparable+comparator+java)

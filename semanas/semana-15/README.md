@@ -32,6 +32,15 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Taller: dibujo de una casa o un logo |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Organizar la pantalla:** Los paneles acomodan los controles: un formulario usa GridPane, una app con menú usa BorderPane, una barra de botones usa HBox.
+- **Dibujos y gráficos:** Juegos sencillos, diagramas y tableros se dibujan con figuras: Circle, Rectangle, Line, Polygon.
+
+## Material de clase
+
+- [20 ejercicios de JavaFX para practicar](../../material/semana-15/20-ejercicios-javafx.pdf) (PDF, 3.8 MB)
+
 ## Explicación
 
 ### Paneles
@@ -49,6 +58,19 @@ El origen (0, 0) está en la esquina **superior izquierda**; y crece hacia abajo
 ### Figuras
 
 `new Circle(x, y, r)`, `new Rectangle(x, y, ancho, alto)`, `new Line(x1, y1, x2, y2)`, `new Polygon(x1, y1, x2, y2, …)`. `setFill` rellena, `setStroke` colorea el borde.
+
+## Diagrama: Paneles más usados
+
+```mermaid
+flowchart TD
+  P["Paneles"] --> V["VBox: vertical"]
+  P --> H["HBox: horizontal"]
+  P --> G["GridPane: filas y columnas"]
+  P --> B["BorderPane: arriba, abajo, izquierda, derecha, centro"]
+  P --> S["StackPane: uno encima de otro"]
+  P --> F["FlowPane: fluye y salta de línea"]
+  P --> N["Pane: posiciones libres"]
+```
 
 ## Código de ejemplo
 
@@ -74,6 +96,110 @@ dibujo.getChildren().addAll(casa, techo);
 root.setRight(dibujo);
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Formulario con GridPane
+
+Etiquetas en la columna 0 y campos en la columna 1.
+
+```java
+GridPane g = new GridPane();
+g.setHgap(10); g.setVgap(10); g.setPadding(new Insets(20));
+g.add(new Label("Nombre:"), 0, 0);  g.add(new TextField(), 1, 0);
+g.add(new Label("Correo:"), 0, 1);  g.add(new TextField(), 1, 1);
+g.add(new Label("Programa:"), 0, 2);
+g.add(new ComboBox<>(FXCollections.observableArrayList("Sistemas", "Industrial")), 1, 2);
+g.add(new Button("Registrar"), 1, 3);
+```
+
+Salida / resultado:
+
+```text
+Formulario de 4 filas alineado en dos columnas.
+```
+
+### Ejemplo 2: Dibujar una casa con figuras
+
+Rectangle, Polygon y Circle sobre un Pane.
+
+```java
+Rectangle muro = new Rectangle(100, 150, 200, 140);
+muro.setFill(Color.web("#f4effa")); muro.setStroke(Color.web("#4b1f7e"));
+Polygon techo = new Polygon(90, 150, 200, 70, 310, 150);
+techo.setFill(Color.web("#c73a1f"));
+Rectangle puerta = new Rectangle(180, 220, 40, 70);
+Circle sol = new Circle(380, 60, 30, Color.GOLD);
+Pane p = new Pane(muro, techo, puerta, sol);
+```
+
+**Por qué funciona:** en un Pane cada figura se ubica con coordenadas: (0, 0) es la esquina superior izquierda.
+
+## Ejercicios de práctica (7)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. ¿Qué panel usarías para una barra de botones? ¿Y para un formulario?
+
+<details><summary>Ver solución</summary>
+
+HBox; GridPane.
+
+</details>
+
+2. Dibuja una línea diagonal de (0,0) a (200,200).
+
+<details><summary>Ver solución</summary>
+
+`new Line(0, 0, 200, 200)`
+
+</details>
+
+### Intermedio
+
+3. Calculadora con GridPane de 4 × 4 botones.
+
+<details><summary>Ver solución</summary>
+
+Dos for anidados que crean los botones y los agregan con g.add(boton, columna, fila).
+
+</details>
+
+4. Layout de app con BorderPane: menú arriba, lista a la izquierda, contenido al centro y barra de estado abajo.
+
+<details><summary>Ver solución</summary>
+
+`root.setTop(menu); root.setLeft(lista); root.setCenter(contenido); root.setBottom(estado);`
+
+</details>
+
+5. Dibuja la bandera de Colombia con tres rectángulos (amarillo el doble de alto).
+
+<details><summary>Ver solución</summary>
+
+Alturas 100, 50 y 50 con Color.web de cada franja.
+
+</details>
+
+### Avanzado
+
+6. Tablero de triqui con GridPane de 3 × 3 botones que alternan X y O.
+
+<details><summary>Ver solución</summary>
+
+Una variable turno; cada botón al hacer clic pone el símbolo y se desactiva.
+
+</details>
+
+7. Dibuja un gráfico de barras de las notas de 5 estudiantes con Rectangle (alto proporcional a la nota).
+
+<details><summary>Ver solución</summary>
+
+alto = nota × 40; y = base − alto.
+
+</details>
+
 ## Taller en clase
 
 1. Construye la ventana principal de tu proyecto con `BorderPane` y paneles anidados.
@@ -97,3 +223,5 @@ Liang (2014), secciones 14.10 a 14.12.
 
 - [Buscar en YouTube: javafx layouts borderpane gridpane vbox](https://www.youtube.com/results?search_query=javafx+layouts+borderpane+gridpane+vbox)
 - [Buscar en YouTube: javafx shapes circle rectangle polygon](https://www.youtube.com/results?search_query=javafx+shapes+circle+rectangle+polygon)
+- [Buscar en YouTube: javafx layouts gridpane borderpane](https://www.youtube.com/results?search_query=javafx+layouts+gridpane+borderpane)
+- [Buscar en YouTube: javafx shapes dibujar](https://www.youtube.com/results?search_query=javafx+shapes+dibujar)

@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Laboratorio: la jerarquía Figura |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Plantillas de documentos:** Una clase abstracta es como una plantilla: define la estructura (todo informe tiene encabezado y cuerpo) y cada hija completa lo que falta.
+- **Figuras geométricas:** No existe “una figura” en general: existen círculos y rectángulos. Figura es abstracta y area() se implementa en cada hija.
+
+## Material de clase
+
+- [Los 4 pilares de la POO](../../material/semana-06/cuatro-pilares-poo.pdf) (PDF, 2.0 MB)
+- [Pilares de la POO: 20 casos explicados](../../material/semana-06/pilares-poo-20-casos.pdf) (PDF, 0.8 MB)
+
 ## Explicación
 
 ### Sobrescritura
@@ -49,6 +59,34 @@ Varios métodos con el **mismo nombre** pero **distintos parámetros** en la mis
 ### Método abstracto
 
 `public abstract double area();` no tiene cuerpo. Toda subclase concreta está obligada a implementarlo.
+
+## Diagrama: Clase abstracta y sus hijas
+
+Los métodos con * son abstractos: no tienen cuerpo en Figura y las hijas están obligadas a implementarlos.
+
+```mermaid
+classDiagram
+  class Figura {
+    <<abstract>>
+    #String color
+    +area()* double
+    +perimetro()* double
+    +descripcion() String
+  }
+  class Circulo {
+    -double radio
+    +area() double
+    +perimetro() double
+  }
+  class Rectangulo {
+    -double base
+    -double altura
+    +area() double
+    +perimetro() double
+  }
+  Figura <|-- Circulo
+  Figura <|-- Rectangulo
+```
 
 ## Código de ejemplo
 
@@ -77,6 +115,128 @@ public class Rectangulo extends Figura {
 // Figura f = new Rectangulo(3, 4); // ✔
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Figura abstracta
+
+Figura define el contrato; cada hija lo cumple a su manera.
+
+```java
+public abstract class Figura {
+    protected String color;
+    public Figura(String color) { this.color = color; }
+    public abstract double area();
+    public abstract double perimetro();
+    public String descripcion() {
+        return String.format("%s %s: área %.2f, perímetro %.2f",
+                getClass().getSimpleName(), color, area(), perimetro());
+    }
+}
+public class Circulo extends Figura {
+    private final double r;
+    public Circulo(String color, double r) { super(color); this.r = r; }
+    @Override public double area() { return Math.PI * r * r; }
+    @Override public double perimetro() { return 2 * Math.PI * r; }
+}
+```
+
+Salida / resultado:
+
+```text
+new Circulo("rojo", 2).descripcion()
+Circulo rojo: área 12,57, perímetro 12,57
+```
+
+**Por qué funciona:** descripcion() está en la clase padre y llama a area(), que se resuelve en la hija.
+
+### Ejemplo 2: toString y equals sobrescritos
+
+Todas las clases heredan de Object; sobrescribir toString y equals es la práctica profesional.
+
+```java
+@Override
+public String toString() { return "Circulo[r=" + r + "]"; }
+
+@Override
+public boolean equals(Object o) {
+    return o instanceof Circulo c && c.r == this.r;
+}
+```
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. ¿Se puede hacer new de una clase abstracta?
+
+<details><summary>Ver solución</summary>
+
+No. Solo de sus subclases concretas.
+
+</details>
+
+2. ¿Qué hace la anotación @Override?
+
+<details><summary>Ver solución</summary>
+
+Le pide al compilador verificar que el método realmente sobrescribe uno del padre; detecta errores de escritura.
+
+</details>
+
+3. Diferencia entre sobrecarga y sobrescritura.
+
+<details><summary>Ver solución</summary>
+
+Sobrecarga: mismo nombre, distintos parámetros, en la misma clase. Sobrescritura: mismo método redefinido en la subclase.
+
+</details>
+
+### Intermedio
+
+4. Agrega Triangulo (tres lados) a la jerarquía de Figura. Usa la fórmula de Herón para el área.
+
+<details><summary>Ver solución</summary>
+
+s = (a + b + c) / 2; área = √(s(s−a)(s−b)(s−c)).
+
+</details>
+
+5. Crea la clase abstracta Notificacion con el método abstracto enviar(String msg) y las hijas Correo, SMS y WhatsApp.
+
+<details><summary>Ver solución</summary>
+
+Cada hija implementa enviar con su propio mensaje en consola.
+
+</details>
+
+6. Sobrescribe toString en Empleado y en Vendedor (que agregue las ventas usando super.toString()).
+
+<details><summary>Ver solución</summary>
+
+`return super.toString() + ", ventas=" + ventas;`
+
+</details>
+
+### Avanzado
+
+7. Patrón plantilla: clase abstracta Informe con un método final generar() que llama a encabezado(), cuerpo() y pie(); las hijas implementan cuerpo().
+
+<details><summary>Ver solución</summary>
+
+generar() es final para que el orden no cambie; cuerpo() es abstracto.
+
+</details>
+
+8. Ordena un arreglo de Figura por área con `Arrays.sort` y un Comparator.
+
+<details><summary>Ver solución</summary>
+
+`Arrays.sort(figs, Comparator.comparingDouble(Figura::area));`
+
+</details>
+
 ## Taller en clase
 
 1. Sobrescribe `toString()` en `Estudiante` y `Docente`.
@@ -100,3 +260,5 @@ Liang (2014), secciones 11.4, 11.5 y 13.2.
 
 - [Buscar en YouTube: override java sobrescritura de metodos](https://www.youtube.com/results?search_query=override+java+sobrescritura+de+metodos)
 - [Buscar en YouTube: clases abstractas java](https://www.youtube.com/results?search_query=clases+abstractas+java)
+- [Buscar en YouTube: clases abstractas java](https://www.youtube.com/results?search_query=clases+abstractas+java)
+- [Buscar en YouTube: sobrescritura de metodos java override](https://www.youtube.com/results?search_query=sobrescritura+de+metodos+java+override)

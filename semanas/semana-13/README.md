@@ -32,6 +32,15 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Taller |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Interfaces que reaccionan solas:** Cuando escribes en un buscador y la lista se filtra sola, o un botón se activa solo cuando el formulario está completo, hay enlace de propiedades.
+- **Diseño adaptable:** Un círculo que siempre queda en el centro de la ventana aunque cambies su tamaño usa binding.
+
+## Material de clase
+
+- [10 ejercicios de JavaFX para ejecutar en línea](../../material/semana-13/10-ejercicios-javafx.pdf) (PDF, 0.3 MB)
+
 ## Explicación
 
 ### Propiedades
@@ -49,6 +58,17 @@ Todos los nodos tienen `setStyle` (CSS de JavaFX), `setRotate`, `setOpacity`, `s
 ### CSS en JavaFX
 
 `btn.setStyle("-fx-background-color: #4b1f7e; -fx-text-fill: white;");` Las propiedades llevan el prefijo `-fx-`. También puedes usar una hoja .css.
+
+## Diagrama: Enlace de propiedades
+
+Con bind, el destino sigue al origen automáticamente; con bindBidirectional se siguen mutuamente.
+
+```mermaid
+flowchart LR
+  T["TextField.textProperty()"] -- "bind" --> L["Label.textProperty()"]
+  W["Scene.widthProperty()"] -- "divide(2)" --> C["Circle.centerXProperty()"]
+  S["Slider.valueProperty()"] -- "bindBidirectional" --> R["Circle.radiusProperty()"]
+```
 
 ## Código de ejemplo
 
@@ -72,6 +92,105 @@ nombre.textProperty().addListener((obs, viejo, nuevo) ->
         System.out.println("Cambió de '" + viejo + "' a '" + nuevo + "'"));
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Círculo siempre centrado
+
+El centro del círculo se enlaza al ancho y alto del panel.
+
+```java
+Pane pane = new Pane();
+Circle c = new Circle(50, Color.web("#4b1f7e"));
+c.centerXProperty().bind(pane.widthProperty().divide(2));
+c.centerYProperty().bind(pane.heightProperty().divide(2));
+Slider s = new Slider(10, 150, 50);
+c.radiusProperty().bind(s.valueProperty());
+pane.getChildren().add(c);
+BorderPane root = new BorderPane(pane, null, null, s, null);
+```
+
+Salida / resultado:
+
+```text
+Al cambiar el tamaño de la ventana el círculo sigue en el centro; el slider cambia el radio.
+```
+
+**Por qué funciona:** las propiedades observables avisan sus cambios a quienes están enlazados.
+
+### Ejemplo 2: Botón habilitado solo con datos
+
+El botón Guardar se desactiva mientras el nombre esté vacío.
+
+```java
+guardar.disableProperty().bind(nombre.textProperty().isEmpty());
+```
+
+## Ejercicios de práctica (7)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. ¿Qué diferencia hay entre bind y bindBidirectional?
+
+<details><summary>Ver solución</summary>
+
+bind: el destino sigue al origen (y no se puede cambiar a mano). bidirectional: cualquiera de los dos actualiza al otro.
+
+</details>
+
+2. Enlaza el texto de un Label al de un TextField.
+
+<details><summary>Ver solución</summary>
+
+`label.textProperty().bind(campo.textProperty());`
+
+</details>
+
+### Intermedio
+
+3. Muestra en un Label el número de caracteres escritos en un TextArea.
+
+<details><summary>Ver solución</summary>
+
+`label.textProperty().bind(area.textProperty().length().asString("%d caracteres"));`
+
+</details>
+
+4. Un rectángulo que ocupe siempre la mitad del ancho de la ventana.
+
+<details><summary>Ver solución</summary>
+
+`r.widthProperty().bind(pane.widthProperty().divide(2));`
+
+</details>
+
+5. Cambia la opacidad de una imagen con un Slider de 0 a 1.
+
+<details><summary>Ver solución</summary>
+
+`img.opacityProperty().bind(slider.valueProperty());`
+
+</details>
+
+### Avanzado
+
+6. Crea una clase Producto con propiedades JavaFX (StringProperty nombre, DoubleProperty precio) y muestra el total enlazado a cantidad × precio.
+
+<details><summary>Ver solución</summary>
+
+`total.bind(cantidad.multiply(precio));`
+
+</details>
+
+7. Escucha un cambio con addListener: cuando el valor del slider supere 100, cambia el color del círculo a coral.
+
+<details><summary>Ver solución</summary>
+
+`s.valueProperty().addListener((o, viejo, nuevo) -> c.setFill(nuevo.doubleValue() > 100 ? Color.CORAL : Color.PURPLE));`
+
+</details>
+
 ## Taller en clase
 
 1. Crea un círculo que siempre quede centrado al cambiar el tamaño de la ventana (binding).
@@ -94,3 +213,5 @@ Liang (2014), secciones 14.5 y 14.6.
 ## Videos y recursos
 
 - [Buscar en YouTube: javafx binding properties tutorial](https://www.youtube.com/results?search_query=javafx+binding+properties+tutorial)
+- [Buscar en YouTube: javafx binding propiedades](https://www.youtube.com/results?search_query=javafx+binding+propiedades)
+- [Buscar en YouTube: javafx property listener](https://www.youtube.com/results?search_query=javafx+property+listener)

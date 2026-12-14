@@ -32,6 +32,21 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Configurar el entorno: JDK 21, Eclipse/NetBeans y JavaFX |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Un mismo problema, varios estilos:** Calcular el total de un carrito de compras se puede escribir paso a paso (imperativo), con objetos Carrito y Producto (orientado a objetos) o con una cadena de funciones (funcional). Las empresas mezclan los tres.
+- **SQL es declarativo:** Cuando escribes `SELECT` dices QUÉ quieres, no CÓMO buscarlo: eso es el paradigma declarativo.
+- **Lenguajes multiparadigma:** Java, Python, JavaScript y Kotlin permiten programar con objetos y con funciones. Saber cuándo usar cada estilo es lo que hace a un buen programador.
+
+## Material de clase
+
+- [Paradigmas de programación](../../material/semana-01/paradigmas.pdf) (PDF, 2.1 MB)
+- [Reglas del juego para las 16 semanas](../../material/semana-01/presentacion-del-curso.pdf) (PDF, 2.1 MB)
+- [Video: paradigmas de programación](../../material/semana-01/paradigmas-de-programacion.mp4) (video, 20.4 MB)
+- [Video: misión código, el recorrido del curso](../../material/semana-01/mision-codigo.mp4) (video, 35.6 MB)
+- [Descargar Java (JDK 21 LTS, Eclipse Temurin)](https://adoptium.net/es/temurin/releases/?version=21) (enlace oficial)
+- [Descargar Eclipse IDE for Java Developers](https://www.eclipse.org/downloads/packages/) (enlace oficial)
+
 ## Explicación
 
 ### Paradigma
@@ -49,6 +64,19 @@ Organiza el programa en **objetos** que combinan datos (atributos) y comportamie
 ### Funcional, lógico y por eventos
 
 Funcional: el programa es una composición de funciones sin efectos secundarios (Haskell, streams de Java). Lógico: se declaran hechos y reglas y el motor deduce (Prolog). Por eventos: el programa reacciona a clics, teclas o mensajes (interfaces gráficas).
+
+## Diagrama: Familias de paradigmas
+
+```mermaid
+flowchart TD
+  P["Paradigmas de programación"] --> I["Imperativo: CÓMO"]
+  P --> D["Declarativo: QUÉ"]
+  I --> E["Estructurado: C, Pascal"]
+  I --> O["Orientado a objetos: Java, C#"]
+  D --> F["Funcional: Haskell, streams de Java"]
+  D --> L["Lógico: Prolog"]
+  D --> Q["Consultas: SQL"]
+```
 
 ## Un problema, tres estilos
 
@@ -70,6 +98,105 @@ double total3 = Arrays.stream(precios)
         .filter(p -> p > 50000)
         .sum();
 ```
+
+## Ejemplos resueltos
+
+### Ejemplo 1: Sumar los pares: tres estilos
+
+El mismo problema resuelto en estilo imperativo, orientado a objetos y funcional.
+
+```java
+int[] nums = {4, 7, 10, 3, 8};
+
+// Imperativo: paso a paso, cambiando una variable
+int suma = 0;
+for (int n : nums) if (n % 2 == 0) suma += n;
+
+// Orientado a objetos: el objeto sabe hacer el trabajo
+class Lista {
+    private final int[] datos;
+    Lista(int[] d) { datos = d; }
+    int sumaPares() { int s = 0; for (int n : datos) if (n % 2 == 0) s += n; return s; }
+}
+int suma2 = new Lista(nums).sumaPares();
+
+// Funcional: se describe el resultado con funciones
+int suma3 = java.util.Arrays.stream(nums).filter(n -> n % 2 == 0).sum();
+```
+
+Salida / resultado:
+
+```text
+Las tres dan 22
+```
+
+**Por qué funciona:** el resultado es el mismo; cambia la forma de pensar: instrucciones, objetos o funciones.
+
+## Ejercicios de práctica (7)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Clasifica como imperativo o declarativo: un ciclo for que suma; una consulta SQL; una receta de cocina; una fórmula de Excel.
+
+<details><summary>Ver solución</summary>
+
+Imperativo, declarativo, imperativo, declarativo.
+
+</details>
+
+2. Nombra un lenguaje de cada paradigma: estructurado, orientado a objetos, funcional, lógico.
+
+<details><summary>Ver solución</summary>
+
+C, Java, Haskell, Prolog.
+
+</details>
+
+3. ¿Qué significa que Java sea multiparadigma?
+
+<details><summary>Ver solución</summary>
+
+Que admite programación orientada a objetos (su base), imperativa y, desde Java 8, funcional con lambdas y streams.
+
+</details>
+
+### Intermedio
+
+4. Escribe en estilo imperativo y en estilo funcional el conteo de palabras de más de 4 letras en un arreglo de String.
+
+<details><summary>Ver solución</summary>
+
+Imperativo: for + if + contador. Funcional: `Arrays.stream(p).filter(s -> s.length() > 4).count()`.
+
+</details>
+
+5. Investiga qué paradigma predomina en Python, JavaScript y Kotlin.
+
+<details><summary>Ver solución</summary>
+
+Los tres son multiparadigma: orientados a objetos con fuerte soporte funcional.
+
+</details>
+
+### Avanzado
+
+6. Escribe el máximo de un arreglo en los tres estilos.
+
+<details><summary>Ver solución</summary>
+
+Imperativo con for; OO con un método de una clase; funcional con `Arrays.stream(a).max().getAsInt()`.
+
+</details>
+
+7. Escribe un ensayo corto (una página): ¿qué paradigma usarías para un videojuego, para un reporte de ventas y para un sistema bancario? Justifica.
+
+<details><summary>Ver solución</summary>
+
+Videojuego: OO (entidades con estado). Reporte: declarativo/funcional (transformar datos). Banco: OO para el modelo y funcional para cálculos.
+
+</details>
 
 ## Taller en clase
 
@@ -94,3 +221,5 @@ Instala JDK 21, tu IDE y JavaFX (OpenJFX) siguiendo la guía del aula. Ejecuta u
 
 - [Buscar en YouTube: paradigmas de programacion explicacion](https://www.youtube.com/results?search_query=paradigmas+de+programacion+explicacion)
 - [OpenJFX: descargar e instalar JavaFX](https://openjfx.io/openjfx-docs/)
+- [Buscar en YouTube: paradigmas de programacion explicacion](https://www.youtube.com/results?search_query=paradigmas+de+programacion+explicacion)
+- [Buscar en YouTube: programacion imperativa vs declarativa](https://www.youtube.com/results?search_query=programacion+imperativa+vs+declarativa)

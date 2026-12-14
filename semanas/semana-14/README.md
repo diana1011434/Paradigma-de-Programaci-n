@@ -32,6 +32,11 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | 60 min | Taller: galería de productos |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Identidad visual:** Las apps usan los colores y fuentes de la marca; en JavaFX se aplican con Color, Font y hojas de estilo CSS.
+- **Catálogos con imágenes:** Una tienda muestra la foto de cada producto con Image e ImageView.
+
 ## Explicación
 
 ### Color
@@ -49,6 +54,28 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 ### Recursos
 
 Pon las imágenes en la carpeta de recursos y cárgalas con `getClass().getResource("/img/logo.png")`: así funcionan también al empaquetar el proyecto.
+
+## Diagrama: Clases de apoyo de JavaFX
+
+```mermaid
+classDiagram
+  class Color {
+    +rgb(r, g, b)$ Color
+    +web(String hex)$ Color
+  }
+  class Font {
+    +font(String familia, FontWeight peso, double tamaño)$ Font
+  }
+  class Image {
+    +Image(String url)
+  }
+  class ImageView {
+    +setImage(Image) void
+    +setFitWidth(double) void
+    +setPreserveRatio(boolean) void
+  }
+  ImageView --> Image : muestra
+```
 
 ## Código de ejemplo
 
@@ -69,6 +96,101 @@ precio.setTextFill(Color.CORAL);
 VBox tarjeta = new VBox(8, titulo, foto, precio);
 tarjeta.setStyle("-fx-padding: 16; -fx-background-color: #f4effa; -fx-background-radius: 12;");
 ```
+
+## Ejemplos resueltos
+
+### Ejemplo 1: Tarjeta de producto
+
+Combina Color, Font, Image e ImageView.
+
+```java
+Image foto = new Image(getClass().getResourceAsStream("/img/cafe.png"));
+ImageView vista = new ImageView(foto);
+vista.setFitWidth(160);
+vista.setPreserveRatio(true);
+
+Label nombre = new Label("Café de Manizales 500 g");
+nombre.setFont(Font.font("Inter", FontWeight.BOLD, 18));
+Label precio = new Label("$ 32.000");
+precio.setTextFill(Color.web("#c73a1f"));
+
+VBox tarjeta = new VBox(8, vista, nombre, precio);
+tarjeta.setStyle("-fx-padding: 16; -fx-background-color: #f4effa; -fx-background-radius: 14;");
+```
+
+Salida / resultado:
+
+```text
+Una tarjeta con la foto, el nombre en negrita y el precio en coral.
+```
+
+**Por qué funciona:** las imágenes del proyecto se cargan como recurso para que funcionen también empaquetadas en el .jar.
+
+## Ejercicios de práctica (7)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Crea un Color con RGB (75, 31, 126) y otro con hexadecimal #0f7570.
+
+<details><summary>Ver solución</summary>
+
+`Color.rgb(75, 31, 126); Color.web("#0f7570");`
+
+</details>
+
+2. Pon un Label en Arial cursiva de 20 puntos.
+
+<details><summary>Ver solución</summary>
+
+`Font.font("Arial", FontPosture.ITALIC, 20)`
+
+</details>
+
+### Intermedio
+
+3. Galería: muestra tres imágenes en una fila con el mismo ancho.
+
+<details><summary>Ver solución</summary>
+
+HBox con tres ImageView y setFitWidth igual en cada una.
+
+</details>
+
+4. Botón que cambia el color de fondo de la ventana a uno aleatorio.
+
+<details><summary>Ver solución</summary>
+
+`Color.rgb(r.nextInt(256), r.nextInt(256), r.nextInt(256))` y `pane.setBackground(Background.fill(color))`.
+
+</details>
+
+5. Aplica una hoja de estilos CSS externa a la escena.
+
+<details><summary>Ver solución</summary>
+
+`scene.getStylesheets().add(getClass().getResource("/estilos.css").toExternalForm());`
+
+</details>
+
+### Avanzado
+
+6. Visor de imágenes con botones Anterior y Siguiente que recorre un arreglo de rutas.
+
+<details><summary>Ver solución</summary>
+
+Un índice que avanza con módulo y `vista.setImage(new Image(rutas[i]))`.
+
+</details>
+
+7. Paleta de colores: 5 rectángulos y un ColorPicker que cambia el color del rectángulo seleccionado.
+
+<details><summary>Ver solución</summary>
+
+Guarda el rectángulo seleccionado en el evento de clic y aplica `picker.getValue()`.
+
+</details>
 
 ## Taller en clase
 
@@ -92,3 +214,5 @@ Liang (2014), secciones 14.7 a 14.9.
 ## Videos y recursos
 
 - [Buscar en YouTube: javafx image imageview tutorial](https://www.youtube.com/results?search_query=javafx+image+imageview+tutorial)
+- [Buscar en YouTube: javafx image imageview](https://www.youtube.com/results?search_query=javafx+image+imageview)
+- [Buscar en YouTube: javafx css estilos](https://www.youtube.com/results?search_query=javafx+css+estilos)

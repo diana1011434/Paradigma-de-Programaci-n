@@ -30,6 +30,10 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 | Libre | Reunión de equipo: plan de la entrega 2 |
 | Libre | Ejecuta un “Hola mundo” en JavaFX |
 
+## ¿Dónde se usa esto?
+
+- **Integrar antes de la interfaz gráfica:** Lo que sigue (JavaFX) usa todo lo anterior: clases, herencia, interfaces y excepciones. Esta semana repasas para llegar sin vacíos.
+
 ## Explicación
 
 ### Los cuatro pilares
@@ -39,6 +43,86 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 ### Autoevaluación
 
 Debes poder explicar sin mirar: diferencia entre clase abstracta e interfaz; por qué se ponen los atributos private; qué es el enlace dinámico; qué hace finally.
+
+## Diagrama: Mapa de POO
+
+```mermaid
+mindmap
+  root((POO en Java))
+    Clases y objetos
+      Atributos
+      Métodos
+      Constructores
+    Pilares
+      Encapsulamiento
+      Herencia
+      Polimorfismo
+      Abstracción
+    Contratos
+      Clases abstractas
+      Interfaces
+    Robustez
+      Excepciones
+      Excepciones propias
+```
+
+## Ejercicios de práctica (6)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Nombra los cuatro pilares de la POO y da un ejemplo de cada uno.
+
+<details><summary>Ver solución</summary>
+
+Encapsulamiento (saldo privado), herencia (Vendedor extiende Empleado), polimorfismo (calcularSalario distinto), abstracción (Figura abstracta).
+
+</details>
+
+2. ¿Qué imprime un objeto sin toString sobrescrito?
+
+<details><summary>Ver solución</summary>
+
+El nombre de la clase, una @ y un código hash, por ejemplo Estudiante@1b6d3586.
+
+</details>
+
+### Intermedio
+
+3. Diseña el diagrama de clases de un parqueadero: Vehiculo (abstracta), Carro, Moto, Ticket y Parqueadero.
+
+<details><summary>Ver solución</summary>
+
+Parqueadero tiene una lista de Ticket; Ticket tiene un Vehiculo; Carro y Moto heredan de Vehiculo y calculan su tarifa.
+
+</details>
+
+4. Implementa el parqueadero con una excepción ParqueaderoLlenoException.
+
+<details><summary>Ver solución</summary>
+
+Lánzala cuando la lista de tickets activos llegue a la capacidad.
+
+</details>
+
+### Avanzado
+
+5. Implementa un restaurante: Plato (abstracta), Entrada, Fuerte, Postre; Pedido con lista de platos; interfaz Facturable; excepción PlatoAgotadoException.
+
+<details><summary>Ver solución</summary>
+
+Integra los cuatro pilares y una excepción propia; prueba con un main.
+
+</details>
+
+6. Revisa el código de tu proyecto con esta lista: ¿atributos privados?, ¿constructores que validan?, ¿herencia “es un”?, ¿excepciones con mensajes claros?
+
+<details><summary>Ver solución</summary>
+
+Corrige lo que falte antes de la entrega 2.
+
+</details>
 
 ## Taller en clase
 
@@ -58,3 +142,4 @@ Dedica al menos 4 horas: 2 a repasar y 2 al proyecto.
 
 - [OpenJFX: primeros pasos](https://openjfx.io/openjfx-docs/)
 - [Buscar en YouTube: cuatro pilares programacion orientada a objetos](https://www.youtube.com/results?search_query=cuatro+pilares+programacion+orientada+a+objetos)
+- [Buscar en YouTube: pilares de la programacion orientada a objetos](https://www.youtube.com/results?search_query=pilares+de+la+programacion+orientada+a+objetos)
