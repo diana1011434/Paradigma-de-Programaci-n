@@ -41,6 +41,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 
 - [20 ejercicios de JavaFX para practicar](../../material/semana-15/20-ejercicios-javafx.pdf) (PDF, 3.8 MB)
 
+## Programa completo en Java: Reloj analógico con Shapes y Panes
+
+Un reloj analógico hecho solo con figuras: Circle para la esfera, Line para marcas y manecillas, Arc para los segundos, Polygon para la decoración y Text para los números, dentro de un Pane. El resto de la ventana se organiza con BorderPane, VBox, HBox y TilePane, y una Timeline mueve las manecillas cada segundo.
+
+![Reloj analógico con Shapes y Panes](../../java/semana-15/RelojAnalogicoFX.png)
+
+Código: [RelojAnalogicoFX.java](../../java/semana-15/RelojAnalogicoFX.java)
+
+Necesita JavaFX: en Eclipse agrega la librería JavaFX y los argumentos de la máquina virtual `--module-path RUTA/javafx-sdk/lib --add-modules javafx.controls`.
+
+### Retos para ampliar
+
+1. Agrega una alarma: el usuario escribe una hora y el reloj cambia de color cuando llega.
+2. Agrega un cronómetro con botones de iniciar, pausar y reiniciar.
+3. Usa ZoneId para calcular la hora de las otras ciudades correctamente, con horario de verano.
+4. Haz que el reloj cambie de tamaño con la ventana.
+
 ## Explicación
 
 ### Paneles

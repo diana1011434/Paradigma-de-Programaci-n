@@ -43,6 +43,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Diseño arquitectónico moderno: taller práctico de POO](../../material/semana-04/taller-practico-poo.pdf) (PDF, 2.8 MB)
 - [Taller integral de POO](../../material/semana-04/taller-integral-poo.pdf) (PDF, 0.2 MB)
 
+## Programa completo en Java: Parqueadero con miembros estáticos
+
+Un parqueadero de 10 puestos. CAPACIDAD y TARIFA_MINUTO son constantes (static final); el total de vehículos y el dinero recaudado son atributos static compartidos por todos; cada vehículo guarda su placa y su hora de entrada. calcularTarifa es un método estático que se usa sin crear objetos.
+
+![Parqueadero con miembros estáticos](../../java/semana-04/Parqueadero.png)
+
+Código: [Parqueadero.java](../../java/semana-04/Parqueadero.java)
+
+Para ejecutarlo: `java Parqueadero.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega una tarifa nocturna como constante y úsala después de las 8 p. m.
+2. Lleva en un atributo static la placa del vehículo que más tiempo ha estado.
+3. Crea una clase de utilidades con métodos estáticos para validar placas de carro y de moto.
+4. Explica por qué totalVehiculos no puede ser un atributo de instancia.
+
 ## Explicación
 
 ### static

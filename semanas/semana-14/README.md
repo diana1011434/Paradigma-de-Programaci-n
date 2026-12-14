@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - **Identidad visual:** Las apps usan los colores y fuentes de la marca; en JavaFX se aplican con Color, Font y hojas de estilo CSS.
 - **Catálogos con imágenes:** Una tienda muestra la foto de cada producto con Image e ImageView.
 
+## Programa completo en Java: Editor de tarjetas: Color, Font e Image
+
+Diseña una tarjeta de felicitación: cambia la familia, el tamaño, el peso y la postura de la fuente, los colores del texto y del degradado de fondo, y la imagen, que puede crearse píxel a píxel con WritableImage o cargarse desde tu computador. La ImageView se rota, escala y vuelve transparente.
+
+![Editor de tarjetas: Color, Font e Image](../../java/semana-14/EditorTarjetasFX.png)
+
+Código: [EditorTarjetasFX.java](../../java/semana-14/EditorTarjetasFX.java)
+
+Necesita JavaFX: en Eclipse agrega la librería JavaFX y los argumentos de la máquina virtual `--module-path RUTA/javafx-sdk/lib --add-modules javafx.controls`.
+
+### Retos para ampliar
+
+1. Agrega un efecto DropShadow al texto con color y radio configurables.
+2. Agrega otro patrón generado (por ejemplo, ondas con seno y coseno).
+3. Guarda la tarjeta como PNG usando snapshot() y ImageIO.
+4. Permite poner varias líneas de texto con fuentes distintas.
+
 ## Explicación
 
 ### Color

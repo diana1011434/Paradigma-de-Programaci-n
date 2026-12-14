@@ -41,6 +41,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 
 - [10 ejercicios de JavaFX para ejecutar en línea](../../material/semana-13/10-ejercicios-javafx.pdf) (PDF, 0.3 MB)
 
+## Programa completo en Java: Mezclador de colores con binding
+
+Mueve los deslizadores de rojo, verde, azul y opacidad: el color del rectángulo, el texto hexadecimal, el color complementario del círculo y su radio están enlazados (bind) a esas propiedades, sin ningún método de actualizar. El campo del rojo usa un enlace bidireccional.
+
+![Mezclador de colores con binding](../../java/semana-13/MezcladorColoresFX.png)
+
+Código: [MezcladorColoresFX.java](../../java/semana-13/MezcladorColoresFX.java)
+
+Necesita JavaFX: en Eclipse agrega la librería JavaFX y los argumentos de la máquina virtual `--module-path RUTA/javafx-sdk/lib --add-modules javafx.controls`.
+
+### Retos para ampliar
+
+1. Agrega deslizadores en modo HSB (tono, saturación, brillo) enlazados al mismo color.
+2. Enlaza el tamaño del rectángulo al tamaño de la ventana.
+3. Agrega un botón que copie el código hexadecimal al portapapeles.
+4. Explica la diferencia entre bind y bindBidirectional con este programa.
+
 ## Explicación
 
 ### Propiedades

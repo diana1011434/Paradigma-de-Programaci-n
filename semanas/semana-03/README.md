@@ -44,6 +44,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Diseño arquitectónico con diagramas de clases UML](../../material/semana-03/diagramas-de-clases-uml.pdf) (PDF, 1.9 MB)
 - [Laboratorio: diagramas de clases UML e implementación en Java](../../material/semana-03/laboratorio-uml-y-java.pdf) (PDF, 0.6 MB)
 
+## Programa completo en Java: Cajero con encapsulamiento
+
+Opera cuentas bancarias: el saldo es private y solo cambia con depositar() y retirar(), que validan las reglas (montos positivos, saldo suficiente, tope máximo). La clase tiene tres constructores sobrecargados que se encadenan con this(...) y el historial se entrega como lista de solo lectura.
+
+![Cajero con encapsulamiento](../../java/semana-03/CajeroEncapsulado.png)
+
+Código: [CajeroEncapsulado.java](../../java/semana-03/CajeroEncapsulado.java)
+
+Para ejecutarlo: `java CajeroEncapsulado.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega el método transferir(destino, monto) que use retirar y depositar.
+2. Agrega una clave de 4 dígitos que se valide antes de retirar, sin getter para la clave.
+3. Cobra una comisión de $2.000 a partir del cuarto retiro del mes.
+4. Explica por qué no existe setSaldo() y qué pasaría si fuera public.
+
 ## Explicación
 
 ### Constructor

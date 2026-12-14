@@ -44,6 +44,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Sistema de concesionario de vehículos en Java](../../material/semana-05/concesionario-herencia.pdf) (PDF, 2.3 MB)
 - [El reino de Objetolandia: los 4 pilares en una historia](../../material/semana-05/objetolandia.pdf) (PDF, 3.9 MB)
 
+## Programa completo en Java: Carrera de vehículos con herencia
+
+Una carrera donde Carro, Moto y Bicicleta heredan de Vehiculo (extends). Todos comparten nombre, posición y avanzar(); cada subclase llama a super(...) en su constructor, agrega sus propios atributos (combustible, cilindraje, cansancio) y cambia cómo avanza y cómo se dibuja.
+
+![Carrera de vehículos con herencia](../../java/semana-05/CarreraHerencia.png)
+
+Código: [CarreraHerencia.java](../../java/semana-05/CarreraHerencia.java)
+
+Para ejecutarlo: `java CarreraHerencia.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega la subclase Camion, más lenta pero que no se cansa ni gasta combustible.
+2. Agrega una parada en los pits para que el carro recargue combustible.
+3. Dibuja el diagrama de clases con la jerarquía y los atributos de cada una.
+4. Haz que Vehiculo sea abstracta y explica qué métodos deberían ser abstractos.
+
 ## Explicación
 
 ### ¿Qué es heredar?

@@ -48,6 +48,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Video caso 9: cálculo de edad](../../material/semana-10/excepciones-caso-09.mp4) (video, 4.3 MB)
 - [Video caso 10: cargador de configuración](../../material/semana-10/excepciones-caso-10.mp4) (video, 6.4 MB)
 
+## Programa completo en Java: Tienda en línea con excepciones propias
+
+Una tienda con dos excepciones propias: StockInsuficienteException (verificada) y CuponInvalidoException (no verificada). vender() las lanza con throw y declara la verificada con throws; la compra las atrapa con varios catch, y el bloque finally registra cada intento, salga bien o mal.
+
+![Tienda en línea con excepciones propias](../../java/semana-10/TiendaExcepciones.png)
+
+Código: [TiendaExcepciones.java](../../java/semana-10/TiendaExcepciones.java)
+
+Para ejecutarlo: `java TiendaExcepciones.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Crea la excepción ProductoAgotadoException y lánzala cuando las unidades lleguen a 0.
+2. Agrega un carrito con varios productos y deshaz toda la compra si uno falla.
+3. Usa try-with-resources para guardar el registro en un archivo de texto.
+4. Explica cuándo conviene una excepción verificada y cuándo una no verificada.
+
 ## Explicación
 
 ### throw

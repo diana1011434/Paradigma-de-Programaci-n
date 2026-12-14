@@ -46,6 +46,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Video caso 3: restaurante](../../material/semana-09/excepciones-caso-03.mp4) (video, 4.8 MB)
 - [Video caso 4: registro de usuarios](../../material/semana-09/excepciones-caso-04.mp4) (video, 5.0 MB)
 
+## Programa completo en Java: Laboratorio de excepciones
+
+Provoca las excepciones más comunes de Java (NumberFormatException, ArithmeticException, ArrayIndexOutOfBoundsException, NullPointerException, ClassCastException, StackOverflowError…) y atrápalas con try-catch. Para cada una se muestra el código, su lugar en la jerarquía, si es verificada o no, el mensaje y la traza de la pila.
+
+![Laboratorio de excepciones](../../java/semana-09/LaboratorioExcepciones.png)
+
+Código: [LaboratorioExcepciones.java](../../java/semana-09/LaboratorioExcepciones.java)
+
+Para ejecutarlo: `java LaboratorioExcepciones.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega un caso que provoque una excepción verificada (IOException al leer un archivo que no existe).
+2. Agrega un caso con dos catch y muestra cuál se ejecuta.
+3. Cambia el campo dato y encuentra un valor con el que "Convertir texto a número" no falle.
+4. Dibuja el árbol de la jerarquía de Throwable con las excepciones del laboratorio.
+
 ## Explicación
 
 ### ¿Qué es una excepción?

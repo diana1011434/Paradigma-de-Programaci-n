@@ -37,6 +37,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - **Eventos en todas partes:** Cada clic, tecla o movimiento del mouse es un evento; la app reacciona con manejadores (lambdas).
 - **Procesar datos:** Filtrar productos agotados, calcular el total de un carrito u ordenar por precio: los streams de Java lo hacen en una línea.
 
+## Programa completo en Java: Gestor de tareas funcional y por eventos
+
+Un gestor de tareas que combina los dos paradigmas: los eventos (clic, Enter, doble clic, Ctrl+N, Supr) se manejan con lambdas, y los filtros son Predicate combinados con and(). El orden usa Comparator y las estadísticas (porcentaje hecho, próxima a vencer, pendientes por materia) se calculan con streams.
+
+![Gestor de tareas funcional y por eventos](../../java/semana-16/GestorTareasFX.png)
+
+Código: [GestorTareasFX.java](../../java/semana-16/GestorTareasFX.java)
+
+Necesita JavaFX: en Eclipse agrega la librería JavaFX y los argumentos de la máquina virtual `--module-path RUTA/javafx-sdk/lib --add-modules javafx.controls`.
+
+### Retos para ampliar
+
+1. Agrega un filtro de "vencen esta semana" como un nuevo Predicate.
+2. Calcula con streams la materia con más tareas urgentes.
+3. Permite editar una tarea con un diálogo al presionar Enter sobre ella.
+4. Guarda y carga las tareas en un archivo CSV usando streams para leer las líneas.
+
 ## Explicación
 
 ### Lambdas

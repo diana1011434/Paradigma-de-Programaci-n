@@ -47,6 +47,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Descargar Java (JDK 21 LTS, Eclipse Temurin)](https://adoptium.net/es/temurin/releases/?version=21) (enlace oficial)
 - [Descargar Eclipse IDE for Java Developers](https://www.eclipse.org/downloads/packages/) (enlace oficial)
 
+## Programa completo en Java: Un problema, cuatro paradigmas
+
+Escribe una lista de números y el programa suma los cuadrados de los pares de cuatro formas: imperativa (ciclos y variables que cambian), orientada a objetos (clases que colaboran), funcional (stream con filter y map) y recursiva/declarativa (definición por casos). Las cuatro dan el mismo resultado; compara el código.
+
+![Un problema, cuatro paradigmas](../../java/semana-01/ComparadorParadigmas.png)
+
+Código: [ComparadorParadigmas.java](../../java/semana-01/ComparadorParadigmas.java)
+
+Para ejecutarlo: `java ComparadorParadigmas.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega un quinto enfoque con un ciclo while y un iterador.
+2. Resuelve otro problema con los cuatro paradigmas: encontrar la palabra más larga de una frase.
+3. Mide el tiempo de cada enfoque con una lista de un millón de números.
+4. Escribe en un párrafo cuál te parece más claro y por qué.
+
 ## Explicación
 
 ### Paradigma

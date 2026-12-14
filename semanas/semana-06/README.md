@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Los 4 pilares de la POO](../../material/semana-06/cuatro-pilares-poo.pdf) (PDF, 2.0 MB)
 - [Pilares de la POO: 20 casos explicados](../../material/semana-06/pilares-poo-20-casos.pdf) (PDF, 0.8 MB)
 
+## Programa completo en Java: Editor de figuras con una clase abstracta
+
+Figura es una clase abstracta: no se puede crear con new y obliga a sus hijas a implementar area(), perimetro() y forma(). Círculo, Rectángulo, Triángulo y Hexágono sobrescriben esos métodos con @Override. Haz clic en el lienzo para agregar figuras y mira cómo cada una calcula su área.
+
+![Editor de figuras con una clase abstracta](../../java/semana-06/EditorFiguras.png)
+
+Código: [EditorFiguras.java](../../java/semana-06/EditorFiguras.java)
+
+Para ejecutarlo: `java EditorFiguras.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega la figura Estrella con su área y perímetro.
+2. Permite seleccionar una figura con clic y moverla arrastrando el mouse.
+3. Ordena la lista de figuras por área implementando Comparable.
+4. Sobrescribe equals() para que dos figuras sean iguales si son de la misma clase y tienen la misma área.
+
 ## Explicación
 
 ### Sobrescritura

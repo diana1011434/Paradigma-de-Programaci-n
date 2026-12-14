@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Guía de estudio: 5 casos de uso de POO](../../material/semana-07/guia-5-casos-poo.pdf) (PDF, 0.9 MB)
 - [Actividad: 5 casos de uso con los 4 pilares](../../material/semana-07/actividad-pilares-poo.pdf) (PDF, 0.1 MB)
 
+## Programa completo en Java: Arena de combate polimórfica
+
+Dos equipos se enfrentan por turnos. El juego solo conoce List y llama a atacar(objetivo): el Guerrero golpea y resiste más, el Mago puede hacer un crítico, el Arquero dispara dos flechas y el Sanador cura a su aliado más herido. Una misma llamada, comportamientos distintos.
+
+![Arena de combate polimórfica](../../java/semana-07/ArenaPolimorfica.png)
+
+Código: [ArenaPolimorfica.java](../../java/semana-07/ArenaPolimorfica.java)
+
+Para ejecutarlo: `java ArenaPolimorfica.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega la clase Ninja que esquiva la mitad de los ataques sobrescribiendo recibirDanio().
+2. Agrega una interfaz Habilidad con un ataque especial que se use cada tres turnos.
+3. Permite que el usuario elija los personajes de cada equipo antes de la batalla.
+4. Cuenta el daño total causado por cada clase y muestra cuál es la más fuerte.
+
 ## Explicación
 
 ### Polimorfismo

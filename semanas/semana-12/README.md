@@ -48,6 +48,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Descargar Eclipse IDE for Java Developers](https://www.eclipse.org/downloads/packages/) (enlace oficial)
 - [Descargar Scene Builder](https://gluonhq.com/products/scene-builder/) (enlace oficial)
 
+## Programa completo en Java: Conversor de unidades en JavaFX
+
+Tu primera aplicación JavaFX completa: convierte longitud, masa, datos y tiempo. Muestra la estructura de todo programa JavaFX (Application → start(Stage) → Scene → nodo raíz) y usa BorderPane, GridPane, HBox, VBox, ComboBox, TextField, ListView y manejadores de eventos con lambdas.
+
+![Conversor de unidades en JavaFX](../../java/semana-12/ConversorUnidadesFX.png)
+
+Código: [ConversorUnidadesFX.java](../../java/semana-12/ConversorUnidadesFX.java)
+
+Necesita JavaFX: en Eclipse agrega la librería JavaFX y los argumentos de la máquina virtual `--module-path RUTA/javafx-sdk/lib --add-modules javafx.controls`.
+
+### Retos para ampliar
+
+1. Agrega la categoría Temperatura (no es un simple factor: necesita una fórmula).
+2. Agrega la categoría Moneda con tasas que el usuario pueda editar.
+3. Cambia el estilo con una hoja CSS externa.
+4. Guarda el historial en un archivo al cerrar la ventana y cárgalo al abrirla.
+
 ## Explicación
 
 ### Estructura

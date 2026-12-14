@@ -46,6 +46,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Video: POO](../../material/semana-02/poo.mp4) (video, 2.6 MB)
 - [Video: POO en Java y UML](../../material/semana-02/poo-java-y-uml.mp4) (video, 39.8 MB)
 
+## Programa completo en Java: Mascotas virtuales
+
+La clase Mascota es el molde: tiene atributos (nombre, energía, hambre, felicidad) y métodos (alimentar, jugar, dormir). Crea varios objetos con new y observa que cada uno guarda su propio estado, que cambia con el tiempo y con los métodos que le llames.
+
+![Mascotas virtuales](../../java/semana-02/MascotaVirtual.png)
+
+Código: [MascotaVirtual.java](../../java/semana-02/MascotaVirtual.java)
+
+Para ejecutarlo: `java MascotaVirtual.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega el atributo edad en días y el método cumplirAnios().
+2. Agrega el método bañar() y el atributo limpieza.
+3. Haz que la mascota se enferme si el hambre llega a 100 y agrega el método curar().
+4. Dibuja la clase Mascota en un diagrama UML con sus atributos y métodos.
+
 ## Explicación
 
 ### Clase y objeto

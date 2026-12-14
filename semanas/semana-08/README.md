@@ -44,6 +44,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Paradi
 - [Interfaces en Java: teoría y 10 ejercicios explicados](../../material/semana-08/interfaces-en-java.pdf) (PDF, 0.4 MB)
 - [Taller de interfaces](../../material/semana-08/taller-interfaces.pdf) (PDF, 1.0 MB)
 
+## Programa completo en Java: Casa inteligente con interfaces
+
+Un panel que controla los dispositivos de una casa. Encendible, Regulable, Programable y ConsumeEnergia son interfaces: cada dispositivo implementa las que necesita y el panel arma sus botones preguntando con instanceof qué contratos cumple. ConsumeEnergia incluye un método default.
+
+![Casa inteligente con interfaces](../../java/semana-08/CasaInteligente.png)
+
+Código: [CasaInteligente.java](../../java/semana-08/CasaInteligente.java)
+
+Para ejecutarlo: `java CasaInteligente.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega el dispositivo Televisor que implemente Encendible, Regulable (volumen) y ConsumeEnergia.
+2. Crea la interfaz Conectable con conectarWifi() y haz que la implementen dos dispositivos.
+3. Agrega un modo "Salir de casa" que apague todo lo Encendible y cierre todas las Persianas.
+4. Explica la diferencia entre una interfaz y una clase abstracta usando este ejemplo.
+
 ## Explicación
 
 ### Interfaz
